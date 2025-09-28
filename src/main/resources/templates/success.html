@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration Successful</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: sans-serif; background-color: #f4f4f4; margin: 0; padding: 20px; text-align: center; }
+    .card { max-width: 500px; margin: 40px auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    h1 { color: #28a745; }
+    .details { text-align: left; margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px; }
+    .details span { font-weight: bold; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>✔ Success!</h1>
+  <p>Thank you for registering. The following details were recorded:</p>
+  <div class="details" th:if="${registration}">
+    <p><span>Name:</span> <span th:text="${registration.name}"></span></p>
+    <p><span>Email:</span> <span th:text="${registration.email}"></span></p>
+    <p><span>City:</span> <span th:text="${registration.city}"></span></p>
+  </div>
+</div>
+</body>
+</html>

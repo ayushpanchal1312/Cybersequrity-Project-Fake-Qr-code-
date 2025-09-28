@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: sans-serif; background-color: #f0f2f5; padding: 40px; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 40px; }
+        #qr-container { text-align: center; }
+        #qr-image { border: 5px solid #eee; border-radius: 8px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        thead { background-color: #e9ecef; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Scan to Register</h1>
+    <p>Scan this QR code with a mobile device to open the registration form.</p>
+    <div id="qr-container">
+        <img id="qr-image" src="/qr?text=https://countermandable-nonexponentially-lawanna.ngrok-free.dev/register" alt="QR Code">
+    </div>
+</div>
+<div class="container">
+    <h2>Live Registrations</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>City</th>
+            <th>Battery</th>
+            <th>Location</th>
+            <th>Submission Time</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${registrations.isEmpty()}">
+            <td colspan="7" style="text-align: center;">No registrations yet.</td>
+        </tr>
+        <tr th:each="reg : ${registrations}">
+            <td th:text="${reg.id}"></td>
+            <td th:text="${reg.name}"></td>
+            <td th:text="${reg.email}"></td>
+            <td th:text="${reg.city}"></td>
+            <td th:text="${reg.batteryLevel}"></td>
+            <td th:text="${reg.location}"></td>
+            <td th:text="${#temporals.format(reg.submissionTime, 'yyyy-MM-dd HH:mm:ss')}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

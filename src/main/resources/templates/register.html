@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Registration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f4; margin: 0; padding: 20px; }
+        .form-container { max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #333; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; color: #555; }
+        input[type="text"], input[type="email"] { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 15px; background-color: #007bff; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <h1>Event Registration</h1>
+    <form id="registrationForm" action="/register" method="post">
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" required>
+        </div>
+        <input type="hidden" id="batteryLevel" name="batteryLevel">
+        <input type="hidden" id="location" name="location">
+        <button type="submit">Submit Registration</button>
+    </form>
+</div>
+<script>
+    const form = document.getElementById('registrationForm');
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        getDeviceDataAndSubmit();
+    });
+    function getDeviceDataAndSubmit() {
+        let batteryInfo = 'N/A';
+        if ('getBattery' in navigator) {
+            navigator.getBattery().then(function(battery) {
+                batteryInfo = `${Math.round(battery.level * 100)}%`;
+                getLocation(batteryInfo);
+            });
+        } else {
+            getLocation(batteryInfo);
+        }
+    }
+    function getLocation(batteryInfo) {
+        let locationInfo = 'N/A';
+        if ('geolocation' in navigator) {
+            navigator.geolocation.getCurrentPosition(
+                function(position) { // Success
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    locationInfo = `Lat: ${lat.toFixed(4)}, Lon: ${lon.toFixed(4)}`;
+                    submitFormWithAllData(batteryInfo, locationInfo);
+                },
+                function(error) { // Error (user clicked "Block")
+                    locationInfo = 'Permission denied';
+                    submitFormWithAllData(batteryInfo, locationInfo);
+                }
+            );
+        } else {
+            locationInfo = 'Not supported';
+            submitFormWithAllData(batteryInfo, locationInfo);
+        }
+    }
+    function submitFormWithAllData(battery, location) {
+        document.getElementById('batteryLevel').value = battery;
+        document.getElementById('location').value = location;
+        form.submit();
+    }
+</script>
+</body>
+</html>
